@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package media.v1;
+
+option go_package = "anniversary-backend/media-service/gen/media/v1;mediav1";
+
+service MediaService {
+  rpc UploadMedia(UploadMediaRequest) returns (UploadMediaResponse);
+  rpc DeleteMedia(DeleteMediaRequest) returns (DeleteMediaResponse);
+}
+
+message UploadMediaRequest {
+  string filename = 1;
+  string mime_type = 2;
+  bytes data = 3;
+}
+
+message UploadMediaResponse {
+  string media_id = 1;
+  string url = 2;
+  string mime_type = 3;
+}
+
+message DeleteMediaRequest {
+  string media_id = 1;
+}
+
+message DeleteMediaResponse {
+  bool ok = 1;
+}
